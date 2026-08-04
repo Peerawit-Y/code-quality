@@ -1,31 +1,38 @@
 ---
 name: unit-testing
-description: "Guides unit test generation, execution, coverage checking, and debugging across major programming languages (Python, TypeScript/JavaScript, Go, Java). Use when asked to write tests, fix broken tests, or when using /test or /unit-testing."
+description: "Guides unit test generation, execution, project-wide coverage checking, and debugging across major programming languages (Python, TypeScript/JavaScript, Go, Java). Use when asked to write tests, test the whole project, fix broken tests, or when using /test, /test-all, /test-project, or /unit-testing."
 ---
 
-# Universal Unit Testing Skill
+# Universal Unit Testing & Project-Wide Coverage Skill
 
-This skill provides step-by-step instructions and best practices for creating, executing, and repairing unit tests in multi-language environments.
+This skill provides step-by-step instructions and best practices for creating, executing, repairing, and generating unit test suites for single functions or entire project codebases.
 
 > [!IMPORTANT]
 > **Core Principle**: Never swallow test failures, comment out assertions, or delete failing tests to pass a build. Always resolve the root cause in the underlying application code or update out-of-date test expectations.
 
 ---
 
-## Workflow & Execution Phases
+## Mode 1: Project-Wide Testing Workflow (`/test-all`, `/test-project`)
 
-### Phase 1: Framework & Convention Discovery
-Before writing or running tests:
-1. Inspect the codebase for existing test files (e.g. `tests/`, `__tests__/`, `*_test.go`, `*.spec.ts`).
-2. Identify the testing framework used (pytest, Jest, Vitest, go test, JUnit).
-3. Check configuration files for setup flags and coverage rules.
+When tasked with generating or running unit tests for the **entire project**:
 
-### Phase 2: Writing High-Quality Unit Tests
-Follow the **Arrange-Act-Assert (AAA)** pattern:
-- **Arrange**: Set up pre-conditions and mock external boundaries.
-- **Act**: Execute the specific function under test.
-- **Assert**: Verify outcomes and boundary/edge conditions.
+### Phase 1: Project Architecture & Untested Code Discovery
+1. **Source Code Inventory**: Scan project directory structure to discover all source files (`.py`, `.ts`, `.js`, `.go`, `.java`).
+2. **Coverage & Test Mapping**: Identify untracked or untested modules by checking existing test directory mapping.
+3. **Framework Identification**: Determine existing test runners and coverage reporters (`pytest`, `jest`, `vitest`, `go test`).
 
-### Phase 3: Execution & Verification
-- Execute test suite in sandboxed terminal mode.
-- Fix root causes without suppressing error logs.
+### Phase 2: Systematic Project-Wide Test Generation
+1. **Module Priority Layering**: Group project files by dependency layer (Core Utilities -> Services -> API Routes -> UI).
+2. **Batch Generation**: Generate tests module-by-module across the entire codebase.
+3. **Mocking & Isolation**: Ensure zero real external network or database calls.
+
+### Phase 3: Suite Execution & Coverage Audit Report
+1. Execute full project test suite in sandboxed execution mode.
+2. Provide a clean summary table of test results and coverage percentage.
+3. Fix root causes for any failing tests until 100% test pass rate is achieved.
+
+---
+
+## Mode 2: Targeted Module & Function Testing (`/test`)
+
+Follow the **Arrange-Act-Assert (AAA)** pattern to test specific functions and edge cases.
